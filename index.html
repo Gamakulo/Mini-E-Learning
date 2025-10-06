@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Mini E‑Learning</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header>
+    <div class="container row" style="justify-content:space-between">
+      <div class="brand">
+        <div class="logo"><span>∎</span></div>
+        <div>Mini E‑Learning</div>
+      </div>
+      <nav class="row">
+        <button class="btn ghost" id="homeBtn" aria-label="Go to Home">Home</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- HOME VIEW -->
+    <section id="homeView">
+      <h1 style="margin:0 0 6px; font-size:1.6rem">Explore Courses</h1>
+      <p class="muted" style="margin:0 0 18px">Lightweight prototype with local progress tracking.</p>
+
+      <div class="toolbar">
+        <input id="search" class="input" placeholder="Search courses…" />
+        <select id="levelFilter" class="input select" aria-label="Filter by level">
+          <option value="">All Levels</option>
+          <option>Beginner</option>
+          <option>Intermediate</option>
+          <option>Advanced</option>
+        </select>
+        <button id="clearFilters" class="btn ghost">Clear</button>
+      </div>
+
+      <div id="coursesGrid" class="grid"></div>
+    </section>
+
+    <!-- COURSE DETAIL VIEW -->
+    <section id="courseView" class="hidden">
+      <button class="btn ghost" id="backBtn" style="margin-bottom:14px">← Back to courses</button>
+      <div class="card">
+        <div class="row" style="justify-content:space-between; align-items:flex-start">
+          <div>
+            <h2 id="courseTitle" style="margin:6px 0 4px"></h2>
+            <div class="muted" id="courseMeta"></div>
+          </div>
+          <div class="row">
+            <button id="completeCourseBtn" class="btn primary">Mark course completed</button>
+            <button id="resetCourseBtn" class="btn danger" title="Reset progress">Reset</button>
+          </div>
+        </div>
+        <p id="courseDesc" class="muted" style="margin:10px 0 14px"></p>
+
+        <div style="margin:14px 0 6px">Progress</div>
+        <div class="progress" aria-label="Course progress"><div id="courseProgressBar"></div></div>
+        <div class="muted" id="courseProgressLabel" style="margin-top:6px"></div>
+      </div>
+
+      <h3 style="margin:18px 0 10px">Lessons</h3>
+      <div id="lessonsList"></div>
+    </section>
+  </main>
+
+  <footer>
+    Built for demo purposes. Data persists in your browser via <code>localStorage</code>.
+  </footer>
+
+  <script defer src="app.js"></script>
+</body>
+</html>
